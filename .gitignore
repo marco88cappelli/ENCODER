@@ -1,0 +1,6 @@
+.development
+*.hex
+*.elf
+build/
+.pio/
+.vscode/

@@ -1,18 +1,18 @@
 #######################################
-# Syntax Coloring Map For Esplora
-####################################### 
+# Syntax Coloring Map For ENCODER
+#######################################
 # Class
 #######################################
 
-MY_ENCODER	KEYWORD1	
+MY_ENCODER	KEYWORD1
 
 #######################################
-# Methods and Functions 
-#######################################	
+# Methods and Functions
+#######################################
 
 begin	KEYWORD2
-controll_Encoder()	KEYWORD2
-controll_Button()	KEYWORD2
+controll_Encoder	KEYWORD2
+controll_Button	KEYWORD2
 
 
 
