@@ -7,7 +7,7 @@
 
 #include "ENCODER.h"
 
-void MY_ENCODER::begin(int PIN_INCREMENTO, int PIN_DECREMENTO, int PIN_PULSANTE, funzione funIn, funzione funDec, funzione funPull = NULL, bool pullUpI = true , bool pullUpD = true, bool pullUpP = true, bool inversione = true)
+void MY_ENCODER::begin(int PIN_INCREMENTO, int PIN_DECREMENTO, int PIN_PULSANTE, funzione funIn, funzione funDec, funzione funPull, bool pullUpI, bool pullUpD, bool pullUpP, bool inversione)
 {
 	int stateOld = (inversione == false) ? 1 : 0;
 
@@ -41,8 +41,8 @@ void MY_ENCODER::controll_Encoder()
 {
 	int rotationIncr = digitalRead(Incremento.pin);
 
-	if ((Incremento.oldState == (log_Invers == false) ? LOW : HIGH) && (rotationIncr == (log_Invers == false) ? HIGH : LOW)) {
-		if (digitalRead(Decremento.pin) == (log_Invers == false) ? LOW : HIGH) fI();
+	if ((Incremento.oldState == ((log_Invers == false) ? LOW : HIGH)) && (rotationIncr == ((log_Invers == false) ? HIGH : LOW))) {
+		if (digitalRead(Decremento.pin) == ((log_Invers == false) ? LOW : HIGH)) fI();
 		else fD();
 	}
 
@@ -51,9 +51,9 @@ void MY_ENCODER::controll_Encoder()
 
 void MY_ENCODER::controll_Button()
 {	
-	if (fP == NULL) return 0;
+	if (fP == NULL) return;
 	int btstate = digitalRead(Pulsante.pin);
 
-	if ((Pulsante.oldState == (log_Invers == false) ? LOW : HIGH) && (btstate == (log_Invers == false) ? HIGH : LOW)) fP();
+	if ((Pulsante.oldState == ((log_Invers == false) ? LOW : HIGH)) && (btstate == ((log_Invers == false) ? HIGH : LOW))) fP();
 	Pulsante.oldState = btstate;
 }
